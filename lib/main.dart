@@ -1,16 +1,11 @@
-import 'package:flutter_body_health_calculator_app/views/bmr_ui.dart';   // เพิ่ม
+import 'package:flutter/material.dart';
 import 'package:flutter_body_health_calculator_app/views/splash_screen_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:material_ui/material_ui.dart';
 
-//--------------------------------------------------------------------
 void main() {
-  runApp(
-    const FlutterBodyHealthCalculator(),
-  );
+  runApp(const FlutterBodyHealthCalculator());
 }
 
-//---------------------------------------------------------------------
 class FlutterBodyHealthCalculator extends StatefulWidget {
   const FlutterBodyHealthCalculator({super.key});
 
@@ -25,11 +20,9 @@ class _FlutterBodyHealthCalculatorState
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const SplashScreenUi(),   // เปลี่ยนจาก SplashScreenUi() ชั่วคราว
+      home: const SplashScreenUi(),
       theme: ThemeData(
-        textTheme: GoogleFonts.kanitTextTheme(
-          Theme.of(context).textTheme,
-        ),
+        fontFamily: GoogleFonts.kanit().fontFamily,
       ),
     );
   }

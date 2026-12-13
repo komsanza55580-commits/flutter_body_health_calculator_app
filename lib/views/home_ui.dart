@@ -1,71 +1,65 @@
-import 'package:flutter_body_health_calculator_app/views/bmi_ui.dart';
-import 'package:flutter_body_health_calculator_app/views/about_ui.dart';
-import 'package:flutter_body_health_calculator_app/views/bmr_ui.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
+import 'bmi_ui.dart';
+import 'about_ui.dart';
+import 'bmr_ui.dart';
 
-class HomeUI extends StatefulWidget {
-  const HomeUI({super.key});
+class HomeUi extends StatefulWidget {
+  const HomeUi({super.key});
 
   @override
-  State<HomeUI> createState() => _HomeUIState();
+  State<HomeUi> createState() => _HomeUiState();
 }
 
-class _HomeUIState extends State<HomeUI> {
-  // เปิดมาที่แท็บกลาง (About / Home) ตามรูป
-  int _currentIndex = 1;
+class _HomeUiState extends State<HomeUi> {
+  // null = หน้า Home (ว่างเปล่า) ยังไม่ได้เลือกแท็บไหน
+  int? _currentIndex;
 
-  // พื้นที่ body (กรอบประสีแดงในรูป) ให้สลับหน้าตามแท็บที่เลือก
-  // เมื่อมีหน้าจริง (BmiUI, AboutUI, BmrUI) ให้แทนที่ Container ว่างด้านล่างได้เลย
-    final List<Widget> _pages = const [
+  // เรียงตามแท็บ: BMI, About, BMR
+  final List<Widget> _pages = [
     BmiUi(),
     AboutUi(),
     BmrUi(),
   ];
 
-  static const Color _primary = Color(0xFFE0501F);
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFEF7FF),
+      backgroundColor: const Color(0xFFFCF7FF),
       appBar: AppBar(
-        backgroundColor: _primary,
-        foregroundColor: Colors.white,
-        centerTitle: true,
         title: const Text(
           'Body Health Calculator',
           style: TextStyle(
             color: Colors.white,
-            fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
         ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFFD9380F),
+        automaticallyImplyLeading: false,
       ),
-      body: _pages[_currentIndex],
+      // ยังไม่เลือกแท็บ = หน้า Home ว่างเปล่า
+      // IndexedStack เก็บสถานะแต่ละหน้าไว้ ค่าที่กรอกไม่หายเวลาสลับแท็บ
+      body: _currentIndex == null
+          ? const SizedBox.expand()
+          : IndexedStack(
+              index: _currentIndex!,
+              children: _pages,
+            ),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
         type: BottomNavigationBarType.fixed,
-        backgroundColor: const Color(0xFFFEF7FF),
-        selectedItemColor: _primary,
-        unselectedItemColor: Colors.black87,
-        selectedFontSize: 8,
-        unselectedFontSize: 8,
-        iconSize: 18,
-        selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
+        currentIndex: _currentIndex ?? 0,
+        onTap: (index) => setState(() => _currentIndex = index),
+        // ตอนอยู่หน้า Home ไม่ให้แท็บไหนดูถูกเลือก
+        selectedItemColor: _currentIndex == null
+            ? Colors.grey
+            : const Color(0xFFD9380F),
+        unselectedItemColor: Colors.grey,
+        backgroundColor: const Color(0xFFFCF7FF),
         items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'BMI'),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'About'),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'BMI',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'About',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.badge),
-            label: 'BMR',
-          ),
+              icon: Icon(Icons.fitness_center), label: 'BMR'),
         ],
       ),
     );

@@ -1,6 +1,6 @@
 // ignore_for_file: sort_child_properties_last
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class BmiUi extends StatefulWidget {
   const BmiUi({super.key});
@@ -25,9 +25,13 @@ class _BmiUiState extends State<BmiUi> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SingleChildScrollView(
+    final w = MediaQuery.of(context).size.width;
+    final h = MediaQuery.of(context).size.height;
+
+    // ไม่มี Scaffold/AppBar เพราะ HomeUi มีให้แล้ว
+    return Container(
+      color: Colors.white,
+      child: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(55),
           child: Center(
@@ -36,32 +40,24 @@ class _BmiUiState extends State<BmiUi> {
                 Text(
                   'คำนวณหาค่าดัชนีมวลกาย (BMI)',
                   style: TextStyle(
-                    fontSize: MediaQuery.of(context).size.width * 0.055,
+                    fontSize: w * 0.055,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.025,
-                ),
+                SizedBox(height: h * 0.025),
                 Image.asset(
                   'assets/images/bmi.png',
-                  width: MediaQuery.of(context).size.width * 0.35,
+                  width: w * 0.35,
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.025,
-                ),
+                SizedBox(height: h * 0.025),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
                     'น้ำหนัก (kg.)',
-                    style: TextStyle(
-                      fontSize: MediaQuery.of(context).size.width * 0.045,
-                    ),
+                    style: TextStyle(fontSize: w * 0.045),
                   ),
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.01,
-                ),
+                SizedBox(height: h * 0.01),
                 TextField(
                   controller: weightCtrl,
                   keyboardType: TextInputType.number,
@@ -74,21 +70,15 @@ class _BmiUiState extends State<BmiUi> {
                     fillColor: Colors.white,
                   ),
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.025,
-                ),
+                SizedBox(height: h * 0.025),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
                     'ส่วนสูง (cm.)',
-                    style: TextStyle(
-                      fontSize: MediaQuery.of(context).size.width * 0.045,
-                    ),
+                    style: TextStyle(fontSize: w * 0.045),
                   ),
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.01,
-                ),
+                SizedBox(height: h * 0.01),
                 TextField(
                   controller: heightCtrl,
                   keyboardType: TextInputType.number,
@@ -101,9 +91,7 @@ class _BmiUiState extends State<BmiUi> {
                     fillColor: Colors.white,
                   ),
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.028,
-                ),
+                SizedBox(height: h * 0.028),
                 ElevatedButton(
                   onPressed: () {
                     if (weightCtrl.text.isEmpty || heightCtrl.text.isEmpty) {
@@ -151,22 +139,14 @@ class _BmiUiState extends State<BmiUi> {
                   },
                   child: Text(
                     'คำนวณ BMI',
-                    style: TextStyle(
-                      fontSize: MediaQuery.of(context).size.width * 0.045,
-                      color: Colors.white,
-                    ),
+                    style: TextStyle(fontSize: w * 0.045, color: Colors.white),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.deepOrange,
-                    fixedSize: Size(
-                      MediaQuery.of(context).size.width,
-                      MediaQuery.of(context).size.height * 0.07,
-                    ),
+                    fixedSize: Size(w, h * 0.07),
                   ),
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.015,
-                ),
+                SizedBox(height: h * 0.015),
                 ElevatedButton(
                   onPressed: () {
                     setState(() {
@@ -178,25 +158,17 @@ class _BmiUiState extends State<BmiUi> {
                   },
                   child: Text(
                     'ล้างข้อมูล',
-                    style: TextStyle(
-                      fontSize: MediaQuery.of(context).size.width * 0.045,
-                      color: Colors.white,
-                    ),
+                    style: TextStyle(fontSize: w * 0.045, color: Colors.white),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.grey,
-                    fixedSize: Size(
-                      MediaQuery.of(context).size.width,
-                      MediaQuery.of(context).size.height * 0.07,
-                    ),
+                    fixedSize: Size(w, h * 0.07),
                   ),
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.025,
-                ),
+                SizedBox(height: h * 0.025),
                 Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: MediaQuery.of(context).size.height * 0.18,
+                  width: w,
+                  height: h * 0.18,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                     color: Colors.green[100],
@@ -207,14 +179,14 @@ class _BmiUiState extends State<BmiUi> {
                       Text(
                         'BMI',
                         style: TextStyle(
-                          fontSize: MediaQuery.of(context).size.width * 0.045,
+                          fontSize: w * 0.045,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       Text(
                         bmiShowValue,
                         style: TextStyle(
-                          fontSize: MediaQuery.of(context).size.width * 0.1,
+                          fontSize: w * 0.1,
                           fontWeight: FontWeight.bold,
                           color: Colors.deepOrange,
                         ),
@@ -222,7 +194,7 @@ class _BmiUiState extends State<BmiUi> {
                       Text(
                         bmiShowResult,
                         style: TextStyle(
-                          fontSize: MediaQuery.of(context).size.width * 0.045,
+                          fontSize: w * 0.045,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
